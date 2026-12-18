@@ -1,5 +1,5 @@
 {% set name = "mdx2" %}
-{% set version = "1.0.5" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/mdx2-{{ version }}.tar.gz
-  sha256: 69631862c6f2992ccce6fc377982c496f525da8c8b8a8b06828485fdceb611ae
+  sha256: 6504f1bb79e91cec9e8c7927c139eb1264ddb90ccbb43de1da06ebc2c2fcf9d6
 
 build:
   entry_points:
@@ -21,7 +21,6 @@ build:
     - mdx2.integrate = mdx2.command_line.integrate:run
     - mdx2.correct = mdx2.command_line.correct:run
     - mdx2.merge = mdx2.command_line.merge:run
-    - mdx2.map = mdx2.command_line.map:run
     - mdx2.scale = mdx2.command_line.scale:run
     - mdx2.reintegrate = mdx2.command_line.reintegrate:run
     - mdx2.report = mdx2.command_line.report:run
@@ -39,7 +38,10 @@ requirements:
     - numpy
     - pandas
     - scipy
-    - dxtbx
+    - dxtbx >=3.28.1
+    - hdf5plugin
+    - bitshuffle
+    - numcodecs
     - nexusformat
     - joblib
     - numexpr
@@ -48,6 +50,9 @@ requirements:
     - loguru
     - xarray
     - papermill
+    - numba
+    - threadpoolctl
+    - psutil
 
 
 test:
@@ -65,7 +70,6 @@ test:
     - mdx2.integrate --help
     - mdx2.correct --help
     - mdx2.merge --help
-    - mdx2.map --help
     - mdx2.scale --help
     - mdx2.reintegrate --help
     - mdx2.report --help
